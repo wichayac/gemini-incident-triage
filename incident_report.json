@@ -1,0 +1,21 @@
+{
+  "title": "OSPF Neighbor Stuck in EXSTART State Due to MTU Mismatch",
+  "severity": "P2-High",
+  "category": "Network",
+  "summary": "OSPF neighbor ระหว่าง router r1 และ r2 ติดอยู่ที่สถานะ EXSTART หลังจากมีการปรับค่า MTU บน interface eth1 ทำให้ไม่สามารถแลกเปลี่ยน Database Description (DBD) packets ได้สมบูรณ์เนื่องจากขนาด MTU ไม่ตรงกัน",
+  "root_cause_hypotheses": [
+    "ค่า MTU บน interface eth1 ของ router r1 และ r2 ไม่ตรงกัน ส่งผลให้การแลกเปลี่ยน OSPF Database Description (DBD) ล้มเหลว",
+    "เกิดปัญหา Path MTU Discovery หรือการ Fragmentation บนเส้นทางระหว่าง interface eth1"
+  ],
+  "troubleshooting_steps": [
+    "ตรวจสอบสถานะ OSPF neighbor และ MTU บน interface ของ r1 และ r2",
+    "ตรวจสอบการตั้งค่า MTU บน interface eth1 ของทั้งสองฝั่งให้มีค่าเท่ากัน",
+    "ตรวจสอบ OSPF log เพื่อยืนยันว่าติดปัญหา MTU mismatch"
+  ],
+  "recommended_commands": [
+    "show ip ospf neighbor",
+    "show ip ospf interface eth1",
+    "show interfaces eth1"
+  ],
+  "needs_escalation": false
+}
